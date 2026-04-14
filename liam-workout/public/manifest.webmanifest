@@ -1,0 +1,18 @@
+{
+  "name": "Liam's Training",
+  "short_name": "Liam Lifts",
+  "description": "Liam's Optimized Training Program — dumbbell home training for strength, aesthetics, and health.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

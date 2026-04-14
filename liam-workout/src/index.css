@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans;
+    font-feature-settings: 'cv11', 'ss01', 'ss03', 'kern', 'liga';
+    overscroll-behavior-y: none;
+    background-image:
+      /* Warm ambient glow from top — like torch light on marble */
+      radial-gradient(ellipse 1000px 700px at 50% -150px, rgba(212, 165, 116, 0.07), transparent 60%),
+      /* Deep bronze shadow at bottom */
+      radial-gradient(ellipse 700px 500px at 100% 100%, rgba(107, 78, 46, 0.05), transparent 55%),
+      /* Subtle wine accent */
+      radial-gradient(ellipse 500px 400px at 0% 60%, rgba(162, 62, 58, 0.03), transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-hover;
+  }
+
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card rounded-xl border border-border/60 shadow-card transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:border-border-hover hover:shadow-card-hover cursor-pointer;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-150 active:scale-[0.98] select-none;
+  }
+
+  .btn-primary {
+    @apply btn text-bg font-semibold;
+    background: linear-gradient(180deg, #e6c28e 0%, #d4a574 45%, #b88957 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 234, 200, 0.6),
+      inset 0 -1px 0 rgba(107, 78, 46, 0.4),
+      0 8px 28px -6px rgba(212, 165, 116, 0.4),
+      0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #efcd9b 0%, #e0b380 45%, #c49463 100%);
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-elevated border border-border hover:border-border-hover text-text;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-muted hover:text-text hover:bg-bg-hover;
+  }
+
+  .input-base {
+    @apply bg-bg-elevated border border-border rounded-md px-3 py-2 text-text focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all;
+  }
+
+  .number-input {
+    @apply bg-bg-elevated/60 border border-border rounded-md text-center text-lg font-semibold font-sans tabular-nums focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium bg-bg-elevated border border-border text-text-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase tracking-[0.18em];
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Classical display heading */
+  .h-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  /* Small-caps section label */
+  .label-imperial {
+    @apply text-[10px] font-bold tracking-[0.24em] uppercase text-text-muted;
+  }
+
+  .label-imperial-gold {
+    @apply text-[10px] font-bold tracking-[0.24em] uppercase text-accent/90;
+  }
+
+  /* Thin gold divider with central pip */
+  .rule-gold {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(212, 165, 116, 0.3) 20%,
+      rgba(212, 165, 116, 0.5) 50%,
+      rgba(212, 165, 116, 0.3) 80%,
+      transparent 100%
+    );
+  }
+  .rule-gold::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 5px;
+    height: 5px;
+    background: rgba(212, 165, 116, 0.6);
+    border-radius: 1px;
+  }
+
+  /* A short centered ornament — ◆ ◆ ◆ */
+  .ornament {
+    @apply flex items-center justify-center gap-1.5 text-accent/50;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.4));
+  }
+  .ornament::after {
+    background: linear-gradient(90deg, rgba(212, 165, 116, 0.4), transparent);
+  }
+}
+
+/* Marble grain / paper texture — a whisper of material */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vignette — like a spotlight in a great hall */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse 1200px 900px at 50% 30%, transparent 30%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Page transition */
+.page-enter {
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Gold shimmer (used sparingly on primary CTAs) */
+.gold-shimmer {
+  background: linear-gradient(105deg,
+    rgba(212, 165, 116, 0) 35%,
+    rgba(255, 234, 200, 0.35) 50%,
+    rgba(212, 165, 116, 0) 65%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: -200% 0; }
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
